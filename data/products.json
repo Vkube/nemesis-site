@@ -244,7 +244,7 @@
       "name_sr": "Elektra",
       "price": 249,
       "price_from": false,
-      "availability": "in_stock",
+      "availability": "made_to_order",
       "featured": true,
       "hidden": false,
       "badge": "limited",
@@ -466,7 +466,7 @@
       "name_sr": "Stela",
       "price": 169,
       "price_from": false,
-      "availability": "in_stock",
+      "availability": "made_to_order",
       "featured": false,
       "hidden": false,
       "badge": "limited",
@@ -556,7 +556,7 @@
       "badge": "",
       "images": [
         {
-          "image": "/images/products/bags/snake-ring-bag-1.jpg"
+          "image": "/images/products/bags/snake-ring-bag-1-clean.jpg"
         }
       ],
       "description_ru": "Майя — каркасная сумка с безупречно чёткой геометрией и полностью ручным швом. Тиснение под питона, массивные заклёпки и кольцо на клапане создают дерзкий акцент, от которого невозможно отвести взгляд. Внутри мягкая кожаная подкладка, карман для телефона и держатель для ключей с карабином. Существует в единственном экземпляре, повторим под заказ.",
@@ -808,7 +808,7 @@
       "name_sr": "Klio",
       "price": 76,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -850,7 +850,7 @@
       "name_sr": "Danaja",
       "price": 79,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -934,7 +934,7 @@
       "name_sr": "Sirena",
       "price": 79,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1021,7 +1021,7 @@
       "name_sr": "Egida",
       "price": 85,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": true,
       "hidden": false,
       "badge": "bestseller",
@@ -1066,7 +1066,7 @@
       "name_sr": "Hekata",
       "price": 76,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1108,7 +1108,7 @@
       "name_sr": "Leta",
       "price": 50,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1530,11 +1530,11 @@
     {
       "id": "earrings-tassel-chains",
       "category": "earrings",
-      "name_ru": "Даная — серьги",
-      "name_sr": "Danaja — minđuše",
+      "name_ru": "Даная",
+      "name_sr": "Danaja",
       "price": 19,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1572,8 +1572,8 @@
     {
       "id": "earrings-hoops-beads",
       "category": "earrings",
-      "name_ru": "Афина — серьги",
-      "name_sr": "Atina — minđuše",
+      "name_ru": "Афина",
+      "name_sr": "Atina",
       "price": 19,
       "price_from": false,
       "availability": "made_to_order",
@@ -1614,11 +1614,11 @@
     {
       "id": "earrings-gold-tassels",
       "category": "earrings",
-      "name_ru": "Андромеда — серьги",
-      "name_sr": "Andromeda — minđuše",
+      "name_ru": "Андромеда",
+      "name_sr": "Andromeda",
       "price": 16,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1660,7 +1660,7 @@
       "name_sr": "Hloja",
       "price": 19,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1702,7 +1702,7 @@
       "name_sr": "Erida",
       "price": 21,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1740,11 +1740,11 @@
     {
       "id": "earrings-chain-squares",
       "category": "earrings",
-      "name_ru": "Мойра — серьги",
-      "name_sr": "Mojra — minđuše",
+      "name_ru": "Мойра",
+      "name_sr": "Mojra",
       "price": 19,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1782,11 +1782,11 @@
     {
       "id": "earrings-asymmetric",
       "category": "earrings",
-      "name_ru": "Лета — серьги",
-      "name_sr": "Leta — minđuše",
+      "name_ru": "Лета",
+      "name_sr": "Leta",
       "price": 19,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1828,7 +1828,7 @@
       "name_sr": "Nika",
       "price": 13,
       "price_from": false,
-      "availability": "made_to_order",
+      "availability": "in_stock",
       "featured": false,
       "hidden": false,
       "badge": "",
@@ -1866,8 +1866,8 @@
     {
       "id": "earrings-chain-fringe",
       "category": "earrings",
-      "name_ru": "Эгида — серьги",
-      "name_sr": "Egida — minđuše",
+      "name_ru": "Эгида",
+      "name_sr": "Egida",
       "price": 21,
       "price_from": false,
       "availability": "made_to_order",
@@ -1908,8 +1908,8 @@
     {
       "id": "earrings-rings-needle",
       "category": "earrings",
-      "name_ru": "Сирена — серьги",
-      "name_sr": "Sirena — minđuše",
+      "name_ru": "Сирена",
+      "name_sr": "Sirena",
       "price": 21,
       "price_from": false,
       "availability": "made_to_order",
@@ -1946,327 +1946,6 @@
       "price_rsd": 2500,
       "price_note_ru": "",
       "price_note_sr": ""
-    },
-    {
-      "id": "kit-collar-fringe",
-      "category": "kits",
-      "name_ru": "Комплект «Эгида»",
-      "name_sr": "Komplet „Egida\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Эгида» и серьги «Эгида» созданы как пара: одни материалы, один характер. Вместе они стоят 11 500 дин. вместо 12 400 дин. по отдельности.\n\nЭгиду, щит Афины, украшала сотня кистей, и тот, кто её видел, отступал. Это колье — её современное воплощение: десятки кожаных лент и серебристых цепей расходятся от тонкого металлического обруча, словно лучи. Оно движется вместе с вами, переливается и звенит, превращая простое чёрное платье в заявление. Единственный экземпляр, а под заказ создадим вашу собственную Эгиду.",
-      "description_sr": "Ogrlica „Egida\" i minđuše „Egida\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 11 500 din. umesto 12 400 din. pojedinačno.\n\nEgidu, Atinin štit, krasilo je stotinu resa, i ko god ju je video — povlačio se. Ova ogrlica je njeno savremeno otelotvorenje: desetine kožnih traka i srebrnih lanaca razilaze se od tankog metalnog obruča kao zraci. Kreće se zajedno sa vama, preliva se i zvoni, pretvarajući jednostavnu crnu haljinu u izjavu. Jedan primerak, a po porudžbini ćemo napraviti vašu sopstvenu Egidu.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Эгида», серьги «Эгида»",
-          "value_sr": "ogrlica „Egida\", minđuše „Egida\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "12 400 дин.",
-          "value_sr": "12 400 din."
-        }
-      ],
-      "price": 98,
-      "price_rsd": 11500,
-      "price_from": false,
-      "price_note_ru": "вместо 12 400 дин.",
-      "price_note_sr": "umesto 12 400 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/collar-fringe-1.jpg"
-        },
-        {
-          "image": "/images/products/chokers/collar-fringe-2.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-chain-fringe-1.jpg"
-        }
-      ]
-    },
-    {
-      "id": "kit-choker-silver-chains",
-      "category": "kits",
-      "name_ru": "Комплект «Сирена»",
-      "name_sr": "Komplet „Sirena\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Сирена» и серьги «Сирена» созданы как пара: одни материалы, один характер. Вместе они стоят 11 200 дин. вместо 11 800 дин. по отдельности.\n\nСирены пели так, что моряки забывали дорогу домой, и это колье действует так же. Кожаный обруч, обвитый вручную и украшенный металлическими вставками, утопает в каскаде серебристых цепей, а среди них прячутся металлический лист и длинный тонкий шип. Каждое движение отзывается мягким звоном, перед которым невозможно устоять. Опасно красивое украшение для тех, кто привык очаровывать.",
-      "description_sr": "Ogrlica „Sirena\" i minđuše „Sirena\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 11 200 din. umesto 11 800 din. pojedinačno.\n\nSirene su pevale tako da su mornari zaboravljali put kući, a ova ogrlica deluje isto. Ručno obavijen kožni obruč sa metalnim umecima tone u kaskadi srebrnih lanaca, a među njima se kriju metalni list i dugačak tanak šiljak. Svaki pokret odgovara tihim zvonom kome je nemoguće odoleti. Opasno lep nakit za one koje su navikle da očaravaju.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Сирена», серьги «Сирена»",
-          "value_sr": "ogrlica „Sirena\", minđuše „Sirena\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "11 800 дин.",
-          "value_sr": "11 800 din."
-        }
-      ],
-      "price": 96,
-      "price_rsd": 11200,
-      "price_from": false,
-      "price_note_ru": "вместо 11 800 дин.",
-      "price_note_sr": "umesto 11 800 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/choker-silver-chains-1.jpg"
-        },
-        {
-          "image": "/images/products/chokers/choker-silver-chains-2.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-rings-needle-1.jpg"
-        }
-      ]
-    },
-    {
-      "id": "kit-choker-gold-tangle",
-      "category": "kits",
-      "name_ru": "Комплект «Даная»",
-      "name_sr": "Komplet „Danaja\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Даная» и серьги «Даная» созданы как пара: одни материалы, один характер. Вместе они стоят 10 900 дин. вместо 11 500 дин. по отдельности.\n\nЗевс пришёл к Данае золотым дождём, и это колье будто поймало тот миг. Тонкие цепочки струятся по кожаному обручу, обвитому вручную, падают каплями бахромы и ловят свет при каждом движении. Золотая бусина и подвеска-стержень расставляют дерзкие акценты в этом изящном хаосе. Колье для вечера, когда главное событие — вы.",
-      "description_sr": "Ogrlica „Danaja\" i minđuše „Danaja\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 10 900 din. umesto 11 500 din. pojedinačno.\n\nZevs je došao Danaji kao zlatna kiša, a ova ogrlica kao da je uhvatila taj trenutak. Tanki lančići klize niz ručno obavijen kožni obruč, padaju kao kapi resa i hvataju svetlost pri svakom pokretu. Zlatna perla i privezak-štapić postavljaju drske akcente u ovom elegantnom haosu. Ogrlica za veče kada ste glavni događaj vi.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Даная», серьги «Даная»",
-          "value_sr": "ogrlica „Danaja\", minđuše „Danaja\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "11 500 дин.",
-          "value_sr": "11 500 din."
-        }
-      ],
-      "price": 93,
-      "price_rsd": 10900,
-      "price_from": false,
-      "price_note_ru": "вместо 11 500 дин.",
-      "price_note_sr": "umesto 11 500 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/choker-gold-tangle-1.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-tassel-chains-1.jpg"
-        }
-      ]
-    },
-    {
-      "id": "kit-choker-double-ring",
-      "category": "kits",
-      "name_ru": "Комплект «Афина»",
-      "name_sr": "Komplet „Atina\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Афина» и серьги «Афина» созданы как пара: одни материалы, один характер. Вместе они стоят 10 500 дин. вместо 11 100 дин. по отдельности.\n\nАфина выходила на битву в доспехах, а вы выходите в этом колье. Две кожаные дуги, обвитые вручную, соединены серебристыми кольцами, а по бокам, словно копья, спадают металлические шипы. Строгая геометрия и воинственный характер превращают простой вырез в доспех, достойный богини. Единственный экземпляр, повторим под заказ.",
-      "description_sr": "Ogrlica „Atina\" i minđuše „Atina\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 10 500 din. umesto 11 100 din. pojedinačno.\n\nAtina je u bitku izlazila u oklopu, a vi izlazite u ovoj ogrlici. Dva ručno obavijena kožna luka spojena su srebrnim karikama, a sa strana, kao koplja, padaju metalni šiljci. Stroga geometrija i ratnički karakter pretvaraju običan izrez u oklop dostojan boginje. Jedan primerak, ponovićemo je po porudžbini.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Афина», серьги «Афина»",
-          "value_sr": "ogrlica „Atina\", minđuše „Atina\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "11 100 дин.",
-          "value_sr": "11 100 din."
-        }
-      ],
-      "price": 90,
-      "price_rsd": 10500,
-      "price_from": false,
-      "price_note_ru": "вместо 11 100 дин.",
-      "price_note_sr": "umesto 11 100 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/choker-double-ring-1.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-hoops-beads-1.jpg"
-        }
-      ]
-    },
-    {
-      "id": "kit-choker-mixed-chains",
-      "category": "kits",
-      "name_ru": "Комплект «Мойра»",
-      "name_sr": "Komplet „Mojra\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Мойра» и серьги «Мойра» созданы как пара: одни материалы, один характер. Вместе они стоят 10 500 дин. вместо 11 100 дин. по отдельности.\n\nМойры плетут нити судьбы, а это колье сплетено для той, кто пишет свою сама. Золото и серебро, мягкая чёрная кожа и острый кожаный клинок: украшение не просит внимания, а забирает его. Тонкие цепочки струятся при каждом движении, словно напоминая, что правила здесь устанавливаете вы. Такое колье одно в мире, и оно ждёт свою хозяйку.",
-      "description_sr": "Ogrlica „Mojra\" i minđuše „Mojra\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 10 500 din. umesto 11 100 din. pojedinačno.\n\nMojre predu niti sudbine, a ova ogrlica je spletena za onu koja svoju piše sama. Zlato i srebro, meka crna koža i oštro kožno sečivo: nakit ne traži pažnju, već je uzima. Tanki lančići klize pri svakom pokretu, kao da podsećaju da ovde pravila postavljate vi. Ovakva ogrlica postoji samo jedna na svetu i čeka svoju vlasnicu.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Мойра», серьги «Мойра»",
-          "value_sr": "ogrlica „Mojra\", minđuše „Mojra\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "11 100 дин.",
-          "value_sr": "11 100 din."
-        }
-      ],
-      "price": 90,
-      "price_rsd": 10500,
-      "price_from": false,
-      "price_note_ru": "вместо 11 100 дин.",
-      "price_note_sr": "umesto 11 100 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/choker-mixed-chains-1.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-chain-squares-1.jpg"
-        }
-      ]
-    },
-    {
-      "id": "kit-choker-gold-fringe",
-      "category": "kits",
-      "name_ru": "Комплект «Андромеда»",
-      "name_sr": "Komplet „Andromeda\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Андромеда» и серьги «Андромеда» созданы как пара: одни материалы, один характер. Вместе они стоят 10 200 дин. вместо 10 800 дин. по отдельности.\n\nАндромеду приковали цепями к скале, но в легенду она вошла царевной, а не пленницей. Кожаный обруч, обвитый вручную, держит дугу крупных золотых звеньев, а тонкая бахрома цепочек спадает, словно распущенные пряди. Сила и нежность в одном украшении, которое невозможно не заметить. Наденьте его, когда хочется, чтобы ваша история стала легендой.",
-      "description_sr": "Ogrlica „Andromeda\" i minđuše „Andromeda\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 10 200 din. umesto 10 800 din. pojedinačno.\n\nAndromedu su lancima okovali za stenu, ali u legendu je ušla kao princeza, a ne kao zarobljenica. Ručno obavijen kožni obruč drži luk krupnih zlatnih karika, a tanke rese lančića padaju kao raspuštene pramenove kose. Snaga i nežnost u jednom komadu nakita koji je nemoguće ne primetiti. Nosite je kada želite da vaša priča postane legenda.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Андромеда», серьги «Андромеда»",
-          "value_sr": "ogrlica „Andromeda\", minđuše „Andromeda\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "10 800 дин.",
-          "value_sr": "10 800 din."
-        }
-      ],
-      "price": 87,
-      "price_rsd": 10200,
-      "price_from": false,
-      "price_note_ru": "вместо 10 800 дин.",
-      "price_note_sr": "umesto 10 800 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/choker-gold-fringe-1.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-gold-tassels-1.jpg"
-        }
-      ]
-    },
-    {
-      "id": "kit-necklace-square-pendant",
-      "category": "kits",
-      "name_ru": "Комплект «Лета»",
-      "name_sr": "Komplet „Leta\"",
-      "subtitle_ru": "Колье + серьги · со скидкой",
-      "subtitle_sr": "Ogrlica + minđuše · sa popustom",
-      "description_ru": "Колье «Лета» и серьги «Лета» созданы как пара: одни материалы, один характер. Вместе они стоят 7 500 дин. вместо 8 100 дин. по отдельности.\n\nЛета — река забвения: один глоток её воды, и начинаешь с чистого листа. Это колье о том же: строгий обруч, вручную обвитый кожей, кожаные узелки, кованые золотистые бусины и гладкая чёрная пластина. Минимум, в котором есть всё: белая рубашка с ним становится смелой, а чёрное платье — графичным. Украшение для тех, кто умеет начинать заново.",
-      "description_sr": "Ogrlica „Leta\" i minđuše „Leta\" nastale su kao par: isti materijali, isti karakter. Zajedno koštaju 7 500 din. umesto 8 100 din. pojedinačno.\n\nLeta je reka zaborava: jedan gutljaj njene vode i počinjete iz početka. Ova ogrlica govori o istom: strog obruč ručno obavijen kožom, kožni čvorići, kovane zlataste perle i glatka crna pločica. Minimum u kome ima svega: bela košulja uz nju postaje smela, a crna haljina grafička. Nakit za one koji umeju da počnu ispočetka.",
-      "notes_ru": "",
-      "notes_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [
-        {
-          "label_ru": "В комплекте",
-          "label_sr": "U kompletu",
-          "value_ru": "колье «Лета», серьги «Лета»",
-          "value_sr": "ogrlica „Leta\", minđuše „Leta\""
-        },
-        {
-          "label_ru": "По отдельности",
-          "label_sr": "Pojedinačno",
-          "value_ru": "8 100 дин.",
-          "value_sr": "8 100 din."
-        }
-      ],
-      "price": 64,
-      "price_rsd": 7500,
-      "price_from": false,
-      "price_note_ru": "вместо 8 100 дин.",
-      "price_note_sr": "umesto 8 100 din.",
-      "availability": "in_stock",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/chokers/necklace-square-pendant-1.jpg"
-        },
-        {
-          "image": "/images/products/earrings/earrings-asymmetric-1.jpg"
-        }
-      ]
     },
     {
       "id": "brooch-yellow-beads",
@@ -2709,41 +2388,6 @@
       "price_note_sr": ""
     },
     {
-      "id": "bracelet-brown",
-      "category": "bracelets",
-      "name_ru": "Браслет коричневый: обмотка или с пряжкой",
-      "name_sr": "Braon narukvica: omotana ili sa kopčom",
-      "price": null,
-      "price_from": false,
-      "availability": "made_to_order",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/bracelets/bracelet-brown-1.jpg"
-        },
-        {
-          "image": "/images/products/bracelets/bracelet-brown-2.jpg"
-        },
-        {
-          "image": "/images/products/bracelets/bracelet-brown-3.jpg"
-        }
-      ],
-      "description_ru": "Браслет из коричневой натуральной кожи в двух вариантах: обмотка в несколько оборотов или широкий с металлической пряжкой. Размер подгоняется под запястье.",
-      "description_sr": "Narukvica od braon prirodne kože u dve varijante: omotana u više krugova ili široka sa metalnom kopčom. Veličina se prilagođava zglobu.",
-      "subtitle_ru": "",
-      "subtitle_sr": "",
-      "notes_ru": "",
-      "notes_sr": "",
-      "price_note_ru": "",
-      "price_note_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [],
-      "price_rsd": null
-    },
-    {
       "id": "bracelet-blue",
       "category": "bracelets",
       "name_ru": "Аякс",
@@ -2762,13 +2406,7 @@
           "image": "/images/products/bracelets/bracelet-blue-2.jpg"
         },
         {
-          "image": "/images/products/bracelets/bracelet-blue-3.jpg"
-        },
-        {
           "image": "/images/products/bracelets/bracelet-blue-4.jpg"
-        },
-        {
-          "image": "/images/products/bracelets/bracelet-blue-5.jpg"
         }
       ],
       "description_ru": "Аякс — самый сильный из ахейских воинов, и этот браслет не нуждается в долгих объяснениях. Два слоя плотной кожи глубокого тёмно-синего цвета и массивная серебристая цепь, пропущенная сквозь кожу: брутально, но без лишнего шума. Две металлические кнопки позволяют подобрать размер и легко застёгиваются одной рукой. Браслет унисекс для тех, кто любит силу в деталях.",
@@ -2804,6 +2442,9 @@
       "badge": "",
       "images": [
         {
+          "image": "/images/products/bracelets/bracelet-brown-1.jpg"
+        },
+        {
           "image": "/images/products/bracelets/bracelet-double-cuff-brown-1.jpg"
         },
         {
@@ -2835,35 +2476,6 @@
       "price_rsd": 2900,
       "price_note_ru": "",
       "price_note_sr": ""
-    },
-    {
-      "id": "bracelet-cuff-brown-buckle",
-      "category": "bracelets",
-      "name_ru": "Браслет-манжета с пряжкой, рыжий",
-      "name_sr": "Narukvica-manžetna sa kopčom, riđa",
-      "price": null,
-      "price_from": false,
-      "availability": "made_to_order",
-      "featured": false,
-      "hidden": false,
-      "badge": "",
-      "images": [
-        {
-          "image": "/images/products/bracelets/bracelet-cuff-brown-buckle-1.jpg"
-        }
-      ],
-      "description_ru": "Браслет из натуральной кожи ручной работы. Размер подгоняется под запястье, возможна гравировка инициалов.",
-      "description_sr": "Narukvica od prirodne kože, ručni rad. Veličina se prilagođava zglobu, moguće graviranje inicijala.",
-      "subtitle_ru": "",
-      "subtitle_sr": "",
-      "notes_ru": "",
-      "notes_sr": "",
-      "price_note_ru": "",
-      "price_note_sr": "",
-      "variants_ru": [],
-      "variants_sr": [],
-      "specs": [],
-      "price_rsd": null
     },
     {
       "id": "bracelets-chain-set",
@@ -3314,10 +2926,10 @@
       "badge": "",
       "images": [
         {
-          "image": "/images/products/harness/o-ring-belt-1.jpg"
+          "image": "/images/products/harness/o-ring-belt-1-clean.jpg"
         },
         {
-          "image": "/images/products/harness/o-ring-belt-2.jpg"
+          "image": "/images/products/harness/o-ring-belt-2-clean.jpg"
         }
       ],
       "description_ru": "Феба — титанида сияющего света, и этот ремень полон той же лёгкой, свободной энергии. Длинная лента из плотной чёрной кожи продевается в металлическое кольцо и завязывается свободным узлом, а её конец красиво спадает вниз. Его можно носить на талии поверх платья, пальто или объёмной рубашки, а можно на бёдрах с джинсами: каждый раз образ получается немного другим. Ремень без пряжки и отверстий легко подстраивается под любой размер.",
@@ -3368,6 +2980,21 @@
           "image": "/images/products/belts/belt-black-classic-1.jpg"
         },
         {
+          "image": "/images/products/belts/belt-black-square-single.jpg"
+        },
+        {
+          "image": "/images/products/belts/belt-black-plate-1.jpg"
+        },
+        {
+          "image": "/images/products/belts/belt-black-plate-2.jpg"
+        },
+        {
+          "image": "/images/products/belts/belt-black-plate-3.jpg"
+        },
+        {
+          "image": "/images/products/belts/belt-black-square-1.jpg"
+        },
+        {
           "image": "/images/products/belts/belt-black-classic-2.jpg"
         },
         {
@@ -3375,12 +3002,6 @@
         },
         {
           "image": "/images/products/belts/belt-black-classic-6.jpg"
-        },
-        {
-          "image": "/images/products/belts/belt-black-square-single.jpg"
-        },
-        {
-          "image": "/images/products/belts/belt-black-plate-1.jpg"
         }
       ],
       "description_ru": "Атлас держал на плечах небо, а этот ремень создан держать свою форму годами. Плотная итальянская шорно-седельная кожа с обработанными вручную торцами, две кожаные шлёвки и пряжка на винтах, которую вы выбираете сами: строгая, классическая или пластина-щит с фактурной кожей. Пряжку можно заменить, и ремень обретёт новый характер. Основа гардероба, которая с каждым годом становится только красивее.",

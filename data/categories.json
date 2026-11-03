@@ -28,17 +28,9 @@
       "id": "earrings",
       "name_ru": "Серьги",
       "name_sr": "Minđuše",
-      "desc_ru": "Десять пар в единственном экземпляре, семь — в комплект к колье",
-      "desc_sr": "Deset pari u jednom primerku, sedam se slaže uz ogrlice",
+      "desc_ru": "Десять пар в единственном экземпляре, семь — в пару к одноимённым колье",
+      "desc_sr": "Deset pari u jednom primerku, sedam u paru sa istoimenim ogrlicama",
       "image": "/images/products/earrings/cover.jpg"
-    },
-    {
-      "id": "kits",
-      "name_ru": "Комплекты",
-      "name_sr": "Kompleti",
-      "desc_ru": "Колье + серьги со скидкой 600–900 дин.",
-      "desc_sr": "Ogrlica + minđuše sa popustom 600–900 din.",
-      "image": "/images/products/chokers/collar-fringe-1.jpg"
     },
     {
       "id": "brooches",
@@ -78,7 +70,7 @@
       "name_sr": "Čokeri i aksesoari",
       "desc_ru": "Чокер-галстук, корона с шипами и другие смелые вещи",
       "desc_sr": "Čoker-kravata, kruna sa šiljcima i druge smele stvari",
-      "image": "/images/products/harness/cover.jpg"
+      "image": "/images/products/harness/choker-tie-1.jpg"
     },
     {
       "id": "decor",
@@ -86,7 +78,7 @@
       "name_sr": "Dekor i pokloni",
       "desc_ru": "Кожаные самолёты и другие предметы интерьера",
       "desc_sr": "Kožni avioni i drugi predmeti za enterijer",
-      "image": "/images/products/decor/cover.jpg"
+      "image": "/images/products/decor/leather-airplane-9.jpg"
     },
     {
       "id": "other",
