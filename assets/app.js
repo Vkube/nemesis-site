@@ -1,4 +1,5 @@
-/* Nemesis — static catalog. Data lives in /data/*.json and is edited via /admin (Decap CMS). */
+/* Nemesis — static catalog. Data lives in /data/*.json and is edited via /admin (Decap CMS).
+   Orders (cart + custom form) are sent to /api/order (Netlify Function) and land in the CRM (/crm). */
 (function () {
   'use strict';
 
@@ -144,6 +145,303 @@
   let toastTimer;
   function toast(s) { const el = $('#toast'); el.textContent = s; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3800); }
 
+  /* ---------- shop / forms strings ---------- */
+  Object.assign(T.ru, {
+    nav_cart: 'Корзина', add_cart: 'В корзину', added: 'Добавлено в корзину', go_cart: 'Перейти в корзину', in_cart: 'В корзине',
+    cart_title: 'Корзина', cart_empty: 'Корзина пуста', cart_empty_sub: 'Загляните в каталог — каждое изделие можно изменить под вас.',
+    remove: 'Удалить', total: 'Итого', variant: 'Вариант', qty: 'Количество', or_write: 'Или напишите мастеру напрямую',
+    checkout: 'Оформление заказа', f_name: 'Имя', f_phone: 'Телефон', f_tg: 'Telegram', f_ig: 'Instagram', f_email: 'Email',
+    f_contact_hint: 'Укажите хотя бы один способ связи — телефон, Telegram, Instagram или email.',
+    f_delivery: 'Получение', d_pickup: 'Самовывоз в Белграде', d_post_express: 'Post Express — почта по Сербии', d_d_express: 'D Express — курьер', d_aks: 'AKS — курьер',
+    f_address: 'Адрес доставки', f_address_ph: 'Город, улица, дом, индекс', f_comment: 'Комментарий', f_comment_ph: 'Размер, цвет, пожелания',
+    f_consent: 'Я согласен(на) на обработку моих данных для выполнения заказа.', privacy_link: 'Политика конфиденциальности',
+    submit: 'Отправить заказ', submitting: 'Отправляем…',
+    ok_title: 'Заказ №{n} принят', ok_custom_title: 'Заявка №{n} отправлена', ok_text: 'Мастер свяжется с вами в ближайшее время, чтобы уточнить детали и сроки.',
+    ok_tg: 'Узнавать статус заказа в Telegram', ok_tg_note: 'Нажмите «Start» в боте — и мы будем сообщать, когда изделие в работе, готово и отправлено.', ok_back: 'Вернуться в каталог',
+    err_generic: 'Не удалось отправить. Попробуйте ещё раз или напишите нам в мессенджер.', err_fields: 'Проверьте выделенные поля',
+    err_photos: 'Не больше 5 фото, форматы JPG, PNG или WEBP.',
+    price_request_note: 'Цена некоторых изделий уточняется — мастер сообщит её до оплаты.',
+    pay_note_cart: 'Изделия в наличии оплачиваются при получении. Для изготовления под заказ мастер может попросить предоплату.',
+    cf_title: 'Заявка на индивидуальный заказ', cf_sub: 'Опишите идею — мастер посчитает стоимость и сроки и свяжется с вами.',
+    cf_base: 'Модель-основа из каталога', cf_none: '— своя идея —', cf_desc: 'Опишите изделие', cf_desc_ph: 'Что за изделие, размеры, для кого, особые пожелания',
+    cf_leather: 'Цвет и фактура кожи', cf_leather_ph: 'Например: чёрная гладкая, коньяк, питон', cf_hw: 'Фурнитура',
+    hw_silver: 'Серебро', hw_gold: 'Золото', hw_black: 'Чёрная', hw_any: 'На выбор мастера',
+    cf_engrave: 'Гравировка инициалов', cf_engrave_ph: 'Например: M.S.', cf_due: 'Желаемый срок', cf_budget: 'Бюджет', cf_budget_ph: 'Например: до 120 €',
+    cf_photos: 'Фото-референсы', cf_photos_hint: 'До 5 фото: эскиз, похожее изделие, цвета', cf_add_photo: 'Добавить фото',
+    cf_submit: 'Отправить заявку', cf_prepay: 'После согласования эскиза и цены вносится предоплата 50%, остаток — при получении.',
+    privacy_title: 'Политика конфиденциальности', f_privacy: 'Конфиденциальность', optional: 'необязательно'
+  });
+  Object.assign(T.sr, {
+    nav_cart: 'Korpa', add_cart: 'U korpu', added: 'Dodato u korpu', go_cart: 'Idi u korpu', in_cart: 'U korpi',
+    cart_title: 'Korpa', cart_empty: 'Korpa je prazna', cart_empty_sub: 'Pogledajte katalog — svaki predmet može se prilagoditi vama.',
+    remove: 'Ukloni', total: 'Ukupno', variant: 'Varijanta', qty: 'Količina', or_write: 'Ili pišite majstoru direktno',
+    checkout: 'Poručivanje', f_name: 'Ime', f_phone: 'Telefon', f_tg: 'Telegram', f_ig: 'Instagram', f_email: 'Email',
+    f_contact_hint: 'Navedite bar jedan način kontakta — telefon, Telegram, Instagram ili email.',
+    f_delivery: 'Preuzimanje', d_pickup: 'Lično preuzimanje u Beogradu', d_post_express: 'Post Express — pošta po Srbiji', d_d_express: 'D Express — kurir', d_aks: 'AKS — kurir',
+    f_address: 'Adresa za dostavu', f_address_ph: 'Grad, ulica, broj, poštanski broj', f_comment: 'Komentar', f_comment_ph: 'Veličina, boja, želje',
+    f_consent: 'Saglasan/na sam sa obradom mojih podataka radi izvršenja porudžbine.', privacy_link: 'Politika privatnosti',
+    submit: 'Pošalji porudžbinu', submitting: 'Šaljemo…',
+    ok_title: 'Porudžbina br. {n} je primljena', ok_custom_title: 'Zahtev br. {n} je poslat', ok_text: 'Majstor će vas uskoro kontaktirati radi dogovora o detaljima i roku.',
+    ok_tg: 'Pratite status porudžbine u Telegramu', ok_tg_note: 'Pritisnite „Start” u botu — javićemo kada je predmet u izradi, gotov i poslat.', ok_back: 'Nazad u katalog',
+    err_generic: 'Slanje nije uspelo. Pokušajte ponovo ili nam pišite u mesindžer.', err_fields: 'Proverite označena polja',
+    err_photos: 'Najviše 5 fotografija, formati JPG, PNG ili WEBP.',
+    price_request_note: 'Cena nekih predmeta se dogovara — majstor će je javiti pre plaćanja.',
+    pay_note_cart: 'Predmeti na stanju plaćaju se pri preuzimanju. Za izradu po porudžbini majstor može tražiti avans.',
+    cf_title: 'Zahtev za izradu po meri', cf_sub: 'Opišite ideju — majstor će izračunati cenu i rok i javiti vam se.',
+    cf_base: 'Model iz kataloga kao osnova', cf_none: '— sopstvena ideja —', cf_desc: 'Opišite predmet', cf_desc_ph: 'Kakav predmet, dimenzije, za koga, posebne želje',
+    cf_leather: 'Boja i tekstura kože', cf_leather_ph: 'Na primer: crna glatka, konjak, piton', cf_hw: 'Okovi',
+    hw_silver: 'Srebro', hw_gold: 'Zlato', hw_black: 'Crni', hw_any: 'Po izboru majstora',
+    cf_engrave: 'Graviranje inicijala', cf_engrave_ph: 'Na primer: M.S.', cf_due: 'Željeni rok', cf_budget: 'Budžet', cf_budget_ph: 'Na primer: do 120 €',
+    cf_photos: 'Fotografije-reference', cf_photos_hint: 'Do 5 fotografija: skica, sličan predmet, boje', cf_add_photo: 'Dodaj fotografiju',
+    cf_submit: 'Pošalji zahtev', cf_prepay: 'Nakon dogovora o skici i ceni plaća se avans 50%, ostatak pri preuzimanju.',
+    privacy_title: 'Politika privatnosti', f_privacy: 'Privatnost', optional: 'opciono'
+  });
+
+  const PRIVACY = {
+    ru: `Кто обрабатывает данные. Мастерская Nemesis (Белград, Сербия) — контакты указаны внизу страницы.
+
+Какие данные мы получаем. Имя, телефон, Telegram, Instagram, email, адрес доставки, комментарии и фото, которые вы прикладываете к заявке.
+
+Зачем. Только чтобы выполнить ваш заказ: связаться с вами, согласовать детали, изготовить и передать изделие, сообщать о статусе заказа. Мы не передаём данные третьим лицам, кроме службы доставки (имя, телефон и адрес — только при отправке почтой или курьером), и не используем их для рекламных рассылок.
+
+Где хранятся. В защищённой базе данных Supabase. Доступ есть только у мастерской.
+
+Как долго. В течение срока выполнения заказа и гарантийного обслуживания, но не дольше 3 лет после последнего заказа — затем данные удаляются.
+
+Ваши права. По Закону Республики Сербия о защите персональных данных вы можете запросить, какие данные о вас хранятся, исправить их, отозвать согласие или попросить удалить данные. Для этого просто напишите нам любым удобным способом. Вы также можете обратиться к Комиссару по информации общественного значения и защите персональных данных (poverenik.rs).`,
+    sr: `Ko obrađuje podatke. Radionica Nemesis (Beograd, Srbija) — kontakti su navedeni na dnu stranice.
+
+Koje podatke dobijamo. Ime, telefon, Telegram, Instagram, email, adresu za dostavu, komentare i fotografije koje priložite uz zahtev.
+
+Zašto. Isključivo radi izvršenja vaše porudžbine: da vas kontaktiramo, dogovorimo detalje, izradimo i predamo predmet i obaveštavamo vas o statusu. Podatke ne dajemo trećim licima, osim kurirskoj službi (ime, telefon i adresa — samo pri slanju), i ne koristimo ih za reklamne poruke.
+
+Gde se čuvaju. U zaštićenoj bazi podataka Supabase. Pristup ima samo radionica.
+
+Koliko dugo. Tokom izrade porudžbine i garantnog roka, ali ne duže od 3 godine od poslednje porudžbine — nakon toga se brišu.
+
+Vaša prava. Prema Zakonu o zaštiti podataka o ličnosti Republike Srbije možete zatražiti uvid u podatke, njihovu ispravku, opozvati saglasnost ili zatražiti brisanje. Dovoljno je da nam pišete na bilo koji način. Možete se obratiti i Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti (poverenik.rs).`
+  };
+
+  /* ---------- cart ---------- */
+  const CART_KEY = 'nemesis_cart';
+  function cartLoad() { try { const c = JSON.parse(store(CART_KEY) || '[]'); return Array.isArray(c) ? c : []; } catch (e) { return []; } }
+  function cartSave(c) { store(CART_KEY, JSON.stringify(c)); renderCartBadge(); }
+  const cartKey = i => i.id + '|' + (i.variant || '');
+  function cartAdd(id, variant) {
+    const c = cartLoad(); const k = cartKey({ id, variant });
+    const ex = c.find(i => cartKey(i) === k);
+    if (ex) ex.qty = Math.min(10, ex.qty + 1); else c.push({ id, variant: variant || '', qty: 1 });
+    cartSave(c);
+  }
+  function cartLines() {
+    return cartLoad().map(i => ({ ...i, p: state.products.find(p => p.id === i.id) })).filter(i => i.p && !i.p.hidden && i.p.availability !== 'sold_out');
+  }
+  function renderCartBadge() {
+    const n = cartLoad().reduce((s, i) => s + (i.qty || 1), 0);
+    const el = $('#cart-n'); if (el) { el.textContent = n || ''; el.hidden = !n; }
+  }
+
+  /* ---------- form helpers ---------- */
+  const field = (name, label, input, opts = {}) =>
+    `<label class="fld ${opts.wide ? 'wide' : ''}" data-f="${name}"><span>${label}${opts.optional ? ` <i>${t('optional')}</i>` : ''}</span>${input}</label>`;
+  const inp = (name, type = 'text', extra = '') => `<input name="${name}" type="${type}" ${extra}>`;
+  function contactBlock() {
+    return `
+      <p class="fhint">${t('f_contact_hint')}</p>
+      <div class="fgrid">
+        ${field('name', t('f_name'), inp('name', 'text', 'required autocomplete="name" maxlength="100"'), { wide: true })}
+        ${field('phone', t('f_phone'), inp('phone', 'tel', 'autocomplete="tel" placeholder="+381 …" maxlength="40"'))}
+        ${field('telegram', t('f_tg'), inp('telegram', 'text', 'placeholder="@username" maxlength="60"'))}
+        ${field('instagram', t('f_ig'), inp('instagram', 'text', 'placeholder="@username" maxlength="60"'))}
+        ${field('email', t('f_email'), inp('email', 'email', 'autocomplete="email" maxlength="120"'))}
+        ${field('delivery_method', t('f_delivery'), `<select name="delivery_method">${['pickup', 'post_express', 'd_express', 'aks'].map(d => `<option value="${d}">${t('d_' + d)}</option>`).join('')}</select>`, { wide: true })}
+        ${field('address', t('f_address'), inp('address', 'text', `autocomplete="street-address" placeholder="${t('f_address_ph')}" maxlength="300"`), { wide: true })}
+        ${field('comment', t('f_comment'), `<textarea name="comment" rows="3" maxlength="2000" placeholder="${t('f_comment_ph')}"></textarea>`, { wide: true, optional: true })}
+      </div>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="consent" data-f="consent"><input type="checkbox" name="consent" required><span>${t('f_consent')} <a href="#/privacy" class="link-inline">${t('privacy_link')}</a></span></label>
+      <p class="ferr" role="alert"></p>`;
+  }
+  function syncAddress(form) {
+    const pickup = form.delivery_method.value === 'pickup';
+    const a = form.querySelector('[data-f="address"]');
+    a.hidden = pickup; form.address.required = !pickup;
+  }
+  function formPayload(form) {
+    const f = n => (form[n] ? form[n].value.trim() : '');
+    return {
+      lang: state.lang, name: f('name'), phone: f('phone'), telegram: f('telegram'), instagram: f('instagram'), email: f('email'),
+      delivery_method: f('delivery_method'), address: f('address'), comment: f('comment'), consent: form.consent.checked, website: f('website')
+    };
+  }
+  async function sendOrder(form, payload) {
+    const btn = form.querySelector('button[type="submit"]');
+    const err = form.querySelector('.ferr');
+    $$('.fld.bad, .consent.bad', form).forEach(el => el.classList.remove('bad'));
+    err.textContent = '';
+    if (!payload.phone && !payload.telegram && !payload.instagram && !payload.email) {
+      ['phone', 'telegram', 'instagram', 'email'].forEach(n => form.querySelector(`[data-f="${n}"]`).classList.add('bad'));
+      err.textContent = t('f_contact_hint'); return;
+    }
+    const label = btn.textContent; btn.disabled = true; btn.textContent = t('submitting');
+    try {
+      const res = await fetch('/api/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        (data.fields || []).forEach(n => {
+          const map = { contact: ['phone', 'telegram', 'instagram', 'email'], items: [], photos: ['photos'] };
+          (map[n] || [n]).forEach(k => { const el = form.querySelector(`[data-f="${k}"]`); if (el) el.classList.add('bad'); });
+        });
+        err.textContent = data.fields ? (data.fields.includes('photos') ? t('err_photos') : t('err_fields')) : (data.error || t('err_generic'));
+        return;
+      }
+      return data;
+    } catch (e) {
+      err.textContent = t('err_generic');
+    } finally { btn.disabled = false; btn.textContent = label; }
+  }
+  function successView(data, custom) {
+    const title = t(custom ? 'ok_custom_title' : 'ok_title').replace('{n}', data.number || '');
+    return `<div class="done reveal in">
+      <div class="divider"><i></i></div>
+      <h2>${esc(title)}</h2>
+      <p>${t('ok_text')}</p>
+      ${data.telegram_link ? `<a class="btn btn-silver" href="${esc(data.telegram_link)}" target="_blank" rel="noopener">${ICON.telegram}<span>${t('ok_tg')}</span></a><p class="muted small">${t('ok_tg_note')}</p>` : ''}
+      <p><a class="link" href="#/catalog">${t('ok_back')}</a></p>
+    </div>`;
+  }
+
+  /* ---------- photos: shrink in the browser before upload ---------- */
+  async function shrinkImage(file) {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * scale); cv.height = Math.round(bmp.height * scale);
+    cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.82));
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    return { type: 'image/jpeg', data: btoa(bin), url: URL.createObjectURL(blob) };
+  }
+  let customPhotos = [];
+  function renderPhotoThumbs() {
+    const box = $('#cf-thumbs'); if (!box) return;
+    box.innerHTML = customPhotos.map((p, i) => `<figure><img src="${p.url}" alt=""><button type="button" data-rm-photo="${i}" aria-label="${t('remove')}">×</button></figure>`).join('') +
+      (customPhotos.length < 5 ? `<label class="addph"><input type="file" accept="image/jpeg,image/png,image/webp" multiple id="cf-files"><span>+</span><em>${t('cf_add_photo')}</em></label>` : '');
+  }
+
+  /* ---------- pages: cart, privacy ---------- */
+  function pageCart() {
+    const lines = cartLines();
+    if (!lines.length) return `<div class="wrap"><div class="page-hd"><span class="eyebrow">Nemesis</span><h1>${t('cart_title')}</h1><p>${t('cart_empty')}. ${t('cart_empty_sub')}</p><p style="margin-top:28px"><a class="btn btn-silver" href="#/catalog">${t('cta_catalog')}</a></p></div></div>`;
+    const eur = lines.reduce((s, l) => s + (Number(l.p.price) || 0) * l.qty, 0);
+    const rsd = lines.reduce((s, l) => s + (Number(l.p.price_rsd) || 0) * l.qty, 0);
+    const onReq = lines.some(l => !Number(l.p.price));
+    return `
+    <div class="wrap">
+      <div class="page-hd"><span class="eyebrow">Nemesis</span><h1>${t('checkout')}</h1></div>
+      <div class="checkout">
+        <div class="cart-list">
+          ${lines.map(l => `<div class="cline" data-key="${esc(cartKey(l))}">
+            <a href="#/p/${encodeURIComponent(l.p.id)}" class="cimg"><img src="${esc(img(l.p))}" alt=""></a>
+            <div class="cinfo"><a href="#/p/${encodeURIComponent(l.p.id)}"><b>${esc(L(l.p, 'name'))}</b></a><span>${esc(l.variant || L(l.p, 'subtitle'))}</span>
+              <div class="qty"><button type="button" data-qty="-1" aria-label="−">−</button><span>${l.qty}</span><button type="button" data-qty="1" aria-label="+">+</button><button type="button" class="rm" data-rm="1">${t('remove')}</button></div></div>
+            <div class="cprice">${Number(l.p.price) ? `${nf(l.p.price * l.qty)} €` : `<small>${t('on_request')}</small>`}</div>
+          </div>`).join('')}
+          <div class="ctotal"><span>${t('total')}</span><span><b class="price">${nf(eur)} €</b>${rsd ? ` <small class="muted">${nf(rsd)} ${t('rsd')}</small>` : ''}</span></div>
+          ${onReq ? `<p class="fhint">${t('price_request_note')}</p>` : ''}
+          <p class="fhint">${t('pay_note_cart')}</p>
+        </div>
+        <form class="oform" id="cart-form" novalidate>
+          ${contactBlock()}
+          <button type="submit" class="btn btn-silver wide">${t('submit')}</button>
+        </form>
+      </div>
+      <div style="height:clamp(56px,8vw,110px)"></div>
+    </div>`;
+  }
+
+  function customForm() {
+    const opts = visible().map(p => `<option value="${esc(p.id)}">${esc(L(p, 'name'))} — ${esc(L(catById(p.category) || {}, 'name'))}</option>`).join('');
+    return `
+    <section class="sec band" id="custom-form"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">${t('process_eyebrow')}</span><h2>${t('cf_title')}</h2></div></div>
+      <form class="oform cform" id="custom-form-el" novalidate>
+        <p class="fhint">${t('cf_sub')}</p>
+        <div class="fgrid">
+          ${field('base_product', t('cf_base'), `<select name="base_product"><option value="">${t('cf_none')}</option>${opts}</select>`, { wide: true, optional: true })}
+          ${field('description', t('cf_desc'), `<textarea name="description" rows="5" required minlength="5" maxlength="3000" placeholder="${t('cf_desc_ph')}"></textarea>`, { wide: true })}
+          ${field('leather', t('cf_leather'), inp('leather', 'text', `maxlength="120" placeholder="${t('cf_leather_ph')}"`), { optional: true })}
+          ${field('hardware', t('cf_hw'), `<select name="hardware">${['any', 'silver', 'gold', 'black'].map(h => `<option value="${t('hw_' + h)}">${t('hw_' + h)}</option>`).join('')}</select>`)}
+          ${field('engraving', t('cf_engrave'), inp('engraving', 'text', `maxlength="60" placeholder="${t('cf_engrave_ph')}"`), { optional: true })}
+          ${field('due', t('cf_due'), inp('due', 'date', `min="${new Date().toISOString().slice(0, 10)}"`), { optional: true })}
+          ${field('budget', t('cf_budget'), inp('budget', 'text', `maxlength="60" placeholder="${t('cf_budget_ph')}"`), { optional: true, wide: true })}
+          <div class="fld wide" data-f="photos"><span>${t('cf_photos')} <i>${t('cf_photos_hint')}</i></span><div class="thumbs-up" id="cf-thumbs"></div></div>
+        </div>
+        ${contactBlock()}
+        <p class="fhint">${t('cf_prepay')}</p>
+        <button type="submit" class="btn btn-silver wide">${t('cf_submit')}</button>
+      </form>
+    </div></section>`;
+  }
+
+  function pagePrivacy() {
+    return `<div class="wrap"><div class="page-hd"><span class="eyebrow">Nemesis</span><h1>${t('privacy_title')}</h1></div>
+      <div class="prose privacy">${paras(PRIVACY[state.lang] || PRIVACY.ru)}</div><div style="height:clamp(56px,8vw,110px)"></div></div>`;
+  }
+
+  /* ---------- shop events ---------- */
+  document.addEventListener('click', e => {
+    const add = e.target.closest('[data-add-cart]');
+    if (add) {
+      const sel = $('#variant');
+      cartAdd(add.dataset.addCart, sel ? sel.value : '');
+      toast(t('added'));
+      const go = $('#go-cart'); if (go) go.hidden = false;
+      return;
+    }
+    const line = e.target.closest('.cline');
+    if (line && (e.target.closest('[data-qty]') || e.target.closest('[data-rm]'))) {
+      const c = cartLoad(); const i = c.findIndex(x => cartKey(x) === line.dataset.key);
+      if (i < 0) return;
+      const d = e.target.closest('[data-qty]');
+      if (d) { c[i].qty = Math.max(1, Math.min(10, c[i].qty + Number(d.dataset.qty))); } else c.splice(i, 1);
+      cartSave(c); route(); return;
+    }
+    const rm = e.target.closest('[data-rm-photo]');
+    if (rm) { customPhotos.splice(Number(rm.dataset.rmPhoto), 1); renderPhotoThumbs(); }
+  });
+  document.addEventListener('change', async e => {
+    if (e.target.name === 'delivery_method') syncAddress(e.target.form);
+    if (e.target.id === 'cf-files') {
+      const files = [...e.target.files].filter(f => /^image\/(jpeg|png|webp)$/.test(f.type)).slice(0, 5 - customPhotos.length);
+      for (const f of files) { try { customPhotos.push(await shrinkImage(f)); } catch (err) { toast(t('err_photos')); } }
+      renderPhotoThumbs();
+    }
+  });
+  document.addEventListener('submit', async e => {
+    const form = e.target;
+    if (form.id === 'cart-form') {
+      e.preventDefault();
+      const payload = { ...formPayload(form), type: 'catalog', items: cartLoad().map(i => ({ id: i.id, qty: i.qty, variant: i.variant })) };
+      const data = await sendOrder(form, payload);
+      if (data) { cartSave([]); $('.checkout').innerHTML = successView(data, false); window.scrollTo({ top: 0, behavior: 'instant' }); }
+    }
+    if (form.id === 'custom-form-el') {
+      e.preventDefault();
+      const f = n => form[n].value.trim();
+      const base = state.products.find(p => p.id === f('base_product'));
+      const payload = {
+        ...formPayload(form), type: 'custom',
+        custom: { description: f('description'), base_product: base ? base.name_ru : '', leather: f('leather'), hardware: f('hardware'), engraving: f('engraving'), due: f('due'), budget: f('budget') },
+        photos: customPhotos.map(p => ({ type: p.type, data: p.data }))
+      };
+      if (payload.custom.description.length < 5) { form.querySelector('[data-f="description"]').classList.add('bad'); form.querySelector('.ferr').textContent = t('err_fields'); return; }
+      const data = await sendOrder(form, payload);
+      if (data) { customPhotos = []; form.outerHTML = successView(data, true); }
+    }
+  });
+
   /* ---------- pages ---------- */
   function pageHome() {
     const best = visible().filter(p => p.featured).slice(0, 8);
@@ -242,6 +540,8 @@
     const av = p.availability || 'in_stock';
     const noLeather = ['chain-necklaces', 'brooches'].includes(p.category);
     const related = visible().filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+    const vars = p['variants_' + state.lang] || p.variants_ru || [];
+    const inCart = cartLoad().some(i => i.id === p.id);
     return `
     <div class="wrap">
       <div class="crumbs"><a href="#/catalog">${t('back')}</a> / ${cat ? `<a href="#/catalog/${encodeURIComponent(cat.id)}">${esc(L(cat, 'name'))}</a> / ` : ''}<span>${esc(name)}</span></div>
@@ -265,7 +565,11 @@
             <li><b>${t('opt_engrave')}</b><span>${t('opt_engrave_v')}</span></li>`}
             <li><b>${t('opt_time')}</b><span>${esc(L(p, 'timing') || t('opt_time_v'))}</span></li>`}
           </ul>
-          <div class="order"><h3>${t('order_title')}</h3>${msgrButtons(msg)}<p>${t('order_note')}</p></div>
+          <div class="order"><h3>${t('order_title')}</h3>
+            ${av !== 'sold_out' ? `${vars.length ? `<label class="fld"><span>${t('variant')}</span><select id="variant">${vars.map(v => `<option>${esc(v)}</option>`).join('')}</select></label>` : ''}
+            <div class="buy"><button type="button" class="btn btn-silver" data-add-cart="${esc(p.id)}">${t('add_cart')}</button><a class="btn" href="#/cart" id="go-cart" ${inCart ? '' : 'hidden'}>${t('go_cart')}</a></div>
+            <p class="or">${t('or_write')}</p>` : ''}
+            ${msgrButtons(msg)}<p>${t('order_note')}</p></div>
         </div>
       </div>
     </div>
@@ -308,6 +612,7 @@
         <div class="reveal"><span class="eyebrow">${t('timing_t')}</span><div style="height:10px"></div>${lines(C('timing'))}</div>
       </div>
     </div>
+    ${customForm()}
     <section class="sec band" style="margin-top:clamp(56px,8vw,100px)"><div class="wrap split">
       <div><span class="eyebrow">${t('corp_eyebrow')}</span><h2>${t('corp_title')}</h2></div>
       <div class="prose reveal"><p class="lead">${esc(C('corporate_text'))}</p></div>
@@ -351,6 +656,8 @@
     $('#f-contacts').innerHTML = c.join('') || `<span class="muted">—</span>`;
     $('#f-cats').innerHTML = shownCats().map(x => `<a href="#/catalog/${encodeURIComponent(x.id)}">${esc(L(x, 'name'))}</a>`).join('');
     $('#year').textContent = new Date().getFullYear();
+    renderCartBadge();
+    const cl = $('#cart-link'); if (cl) cl.setAttribute('aria-label', t('nav_cart'));
   }
 
   function route() {
@@ -365,6 +672,8 @@
       case 'about': html = pageAbout(); navKey = 'about'; break;
       case 'custom': html = pageCustom(); navKey = 'custom'; break;
       case 'delivery': html = pageDelivery(); navKey = 'delivery'; break;
+      case 'cart': html = pageCart(); navKey = 'cart'; break;
+      case 'privacy': html = pagePrivacy(); break;
       default: html = page404();
     }
     const app = $('#app');
@@ -379,6 +688,8 @@
   }
 
   function bindPage() {
+    $$('form.oform').forEach(syncAddress);
+    renderPhotoThumbs();
     const q = $('#q'), sort = $('#sort');
     if (q) q.addEventListener('input', () => {
       state.q = q.value; const pos = q.selectionStart; route();
