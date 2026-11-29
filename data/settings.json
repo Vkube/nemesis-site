@@ -1,19 +1,6 @@
 {
-  "telegram": "",
-  "facebook": "",
   "master_name": "Татьяна",
-  "address_sr": "Beograd, Srbija",
-  "map_url": "",
-  "phone": "",
-  "address_ru": "Белград, Сербия",
-  "hours_sr": "Proverite telefonom",
-  "whatsapp": "",
-  "instagram": "beotanya",
-  "hours_ru": "Уточняйте по телефону",
   "master_photo": "/images/workshop/workshop-09.jpg",
-  "tiktok": "",
-  "viber": "",
-  "email": "",
   "workshop_photos": [
     {
       "image": "/images/workshop/workshop-09.jpg"
@@ -42,5 +29,18 @@
     {
       "image": "/images/workshop/workshop-19.jpg"
     }
-  ]
+  ],
+  "phone": "",
+  "whatsapp": "",
+  "viber": "",
+  "telegram": "",
+  "instagram": "beotanya",
+  "facebook": "",
+  "tiktok": "",
+  "email": "",
+  "address_ru": "Белград, Сербия, Топличин Венац 9b",
+  "address_sr": "Beograd, Srbija, Topcilin venac 9b",
+  "hours_ru": "Каждый день с 12:00-21:00",
+  "hours_sr": "Proverite telefonom",
+  "map_url": "https://maps.app.goo.gl/fEmPaELn6h9NHj9P7?g_st=ac"
 }
