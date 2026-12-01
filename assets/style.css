@@ -264,3 +264,86 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.01em;line-heig
 .pvars li::before{content:"";position:absolute;left:2px;top:15px;width:5px;height:5px;transform:rotate(45deg);background:var(--silver-grad)}
 .pnotes{border-left:1px solid var(--line2);padding:2px 0 2px 16px;margin:0 0 24px;color:var(--muted);font-size:14.5px;font-style:italic}
 .pnotes p{margin:0 0 .5em}
+
+/* ---------- cart & order forms ---------- */
+.cart-link{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--text)}
+.cart-link svg{width:22px;height:22px}
+.cart-n{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--silver-grad);color:#111;font-size:10px;font-weight:700;line-height:17px;text-align:center}
+.cart-n[hidden]{display:none}
+.buy{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.buy .btn{flex:1;min-width:160px}
+.buy .btn[hidden]{display:none}
+.order .or{margin:18px 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.order .fld{margin-bottom:14px}
+
+.checkout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.cart-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.cline{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.cimg{aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cimg img{width:100%;height:100%;object-fit:cover}
+.cinfo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cinfo b{font-family:var(--serif);font-size:22px;font-weight:500}
+.cinfo>span{font-size:13px;color:var(--muted)}
+.cprice{font-family:var(--serif);font-size:20px;white-space:nowrap}
+.cprice small{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{min-width:36px;height:36px;border:1px solid var(--line2);border-radius:var(--r);font-size:16px}
+.qty button:hover{border-color:var(--silver)}
+.qty span{min-width:24px;text-align:center}
+.qty .rm{border:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-left:8px}
+.qty .rm:hover{color:var(--text)}
+.ctotal{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.ctotal .price{font-size:30px;color:var(--text);letter-spacing:0;text-transform:none}
+
+.oform{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,32px);border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2)}
+.cform{max-width:860px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fld.wide{grid-column:1/-1}
+.fld[hidden]{display:none}
+.fld>span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.fld>span i{font-style:normal;letter-spacing:.04em;text-transform:none;color:var(--dim);margin-left:4px}
+.fld input,.fld select,.fld textarea{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--r);color:var(--text);font:inherit;font-size:15px}
+.fld select{appearance:none;padding-right:36px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%239e968c'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fld textarea{resize:vertical;line-height:1.5}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--dim)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--silver)}
+.fld.bad input,.fld.bad select,.fld.bad textarea,.fld.bad .thumbs-up{border-color:#c46b5c}
+.fld input[type=date]{color-scheme:dark}
+.fhint{margin:0;font-size:13px;color:var(--muted)}
+.ferr{margin:0;min-height:1em;font-size:14px;color:#e39a8c}
+.ferr:empty{display:none}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:#cfc8bf;cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#d6d6d6}
+.consent.bad{color:#e39a8c}
+.link-inline{border-bottom:1px solid var(--line2)}
+.link-inline:hover{border-color:var(--silver)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.thumbs-up{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0}
+.thumbs-up figure{position:relative;width:88px;height:88px;margin:0;border-radius:var(--r);overflow:hidden;background:var(--card)}
+.thumbs-up figure img{width:100%;height:100%;object-fit:cover}
+.thumbs-up figure button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:14px;background:rgba(13,12,11,.8);color:#fff;font-size:18px;line-height:1}
+.addph{width:88px;height:88px;border:1px dashed var(--dim);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);cursor:pointer;text-align:center}
+.addph:hover{border-color:var(--silver);color:var(--text)}
+.addph input{position:absolute;width:1px;height:1px;opacity:0}
+.addph span{font-size:26px;line-height:1}
+.addph em{font-style:normal;font-size:10px;letter-spacing:.06em;padding:0 6px}
+.done{grid-column:1/-1;text-align:center;max-width:620px;margin:0 auto;padding:clamp(24px,5vw,60px) 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.done h2{font-size:clamp(34px,5vw,52px)}
+.done p{color:#cfc8bf;margin:0}
+.done .btn svg{width:20px;height:20px}
+.done .small{font-size:13px;max-width:420px}
+.privacy{max-width:760px;margin:0 auto}
+@media (max-width:860px){
+  .checkout{grid-template-columns:1fr}
+  .hdr-tools{gap:10px}
+}
+@media (max-width:560px){
+  .fgrid{grid-template-columns:1fr}
+  .cline{grid-template-columns:64px 1fr;gap:12px}
+  .cprice{grid-column:2}
+}
+.order .buy ~ .msgr a.primary{background:none;color:var(--text);border:1px solid var(--line2);font-weight:500;letter-spacing:0}
+.order .buy ~ .msgr a.primary:hover{border-color:var(--silver)}

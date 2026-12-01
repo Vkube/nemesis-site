@@ -1,0 +1,13 @@
+{
+  "name": "Nemesis CRM",
+  "short_name": "Nemesis CRM",
+  "start_url": "/crm/",
+  "scope": "/crm/",
+  "display": "standalone",
+  "background_color": "#0d0c0b",
+  "theme_color": "#0d0c0b",
+  "icons": [
+    { "src": "/assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/favicon.png", "sizes": "any", "type": "image/png" }
+  ]
+}

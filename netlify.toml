@@ -1,0 +1,16 @@
+# Сайт по-прежнему без сборки: публикуется корень репозитория как есть.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# CRM не индексируется поисковиками и не кэшируется
+[[headers]]
+  for = "/crm/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
