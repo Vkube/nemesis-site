@@ -4,6 +4,7 @@
 import {
   cfg, json, db, enc, uploadFile, sendMessage, escHtml, sha256, handle, HttpError, deliveryLabel,
 } from '../lib/common.mjs';
+import productsData from '../../data/products.json' with { type: 'json' };
 
 export const config = { path: '/api/order' };
 
@@ -81,11 +82,11 @@ async function rateLimit(req, context) {
   await db('rate_hits', { method: 'POST', body: { ip_hash: ipHash } });
 }
 
-async function loadCatalog(req) {
-  const res = await fetch(new URL('/data/products.json', req.url), { headers: { 'cache-control': 'no-cache' } });
-  if (!res.ok) throw new HttpError(502, 'Не удалось загрузить каталог');
-  const data = await res.json();
-  return new Map((data.items || []).map((p) => [p.id, p]));
+// Каталог берём из файла, который лежит в репозитории рядом с сайтом: он попадает в функцию при сборке.
+// После каждого изменения каталога в /admin Netlify пересобирает сайт, так что цены всегда актуальны.
+// (Запрос каталога по HTTP не подходит: предпросмотры Netlify могут быть закрыты паролем.)
+function loadCatalog() {
+  return new Map((productsData.items || []).map((p) => [p.id, p]));
 }
 
 async function findOrCreateCustomer(d) {
@@ -138,7 +139,7 @@ export default handle(async (req, context) => {
   let title = '';
   let totalEur = 0, totalRsd = 0, priceOnRequest = false;
   if (d.type === 'catalog') {
-    const catalog = await loadCatalog(req);
+    const catalog = loadCatalog();
     for (const i of d.items) {
       const p = catalog.get(i.id);
       if (!p || p.hidden) continue;
